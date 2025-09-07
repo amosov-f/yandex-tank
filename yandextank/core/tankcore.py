@@ -22,7 +22,7 @@ from builtins import str
 from yandextank.common.const import RetCode
 from yandextank.common.exceptions import PluginNotPrepared
 from yandextank.common.interfaces import GeneratorPlugin, MonitoringPlugin, MonitoringDataListener
-from yandextank.plugins.DataUploader.client import LPRequisites
+# from yandextank.plugins.DataUploader.client import LPRequisites
 from yandextank.validator.validator import TankConfig, ValidationError
 from yandextank.aggregator import TankAggregator
 from yandextank.aggregator.aggregator import DataPoller
@@ -140,11 +140,11 @@ class TankCore(object):
         with open(os.path.join(self.artifacts_dir, CONFIGINITIAL), 'w') as f:
             yaml.dump(self.configinitial, f)
         self.add_artifact_file(error_output)
-        self.add_artifact_to_send(LPRequisites.CONFIGINITIAL, yaml.dump(self.configinitial))
+        # self.add_artifact_to_send(LPRequisites.CONFIGINITIAL, yaml.dump(self.configinitial))
         configinfo = self.config.validated.copy()
         configinfo.setdefault(self.SECTION, {})
         configinfo[self.SECTION][self.API_JOBNO] = self.test_id
-        self.add_artifact_to_send(LPRequisites.CONFIGINFO, yaml.dump(configinfo))
+        # self.add_artifact_to_send(LPRequisites.CONFIGINFO, yaml.dump(configinfo))
         with open(os.path.join(self.artifacts_dir, VALIDATED_CONF), 'w') as f:
             yaml.dump(configinfo, f)
         logger.info('New test id %s' % self.test_id)
